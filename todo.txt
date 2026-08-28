@@ -1,0 +1,17 @@
+Put on github with all json files intact
+  don't want to lose this info 
+
+Get arrivals predictions (put into new directory /arrivals)
+  make subfolders for arrivals for each line (/d7, /135, /277)
+  store this information using timestamps
+
+Write sql code (init_db.py) to store all data in sqlite database
+  read _all_ json files and fill in tables using subset of json data
+  
+Make a basic ui using flask (locally) to track location of single buses/trips
+  query database to track individual buses / trips
+
+Use Leafletjs to make frontend map
+
+TfL also has streaming API (as opposed to polling one I'm using now)
+  to get prediction events just as they are produced
