@@ -55,13 +55,63 @@ CREATE TABLE IF NOT EXISTS line_stops (
 )
 """)
 
+cur.execute("""
+DROP TABLE IF EXISTS predictions
+""")
+
+cur.execute("""
+CREATE TABLE IF NOT EXISTS predictions (
+    id INTEGER PRIMARY KEY,
+    trip_id INTEGER,
+    line_id TEXT,
+    vehicle_id TEXT,
+    stop_id TEXT,
+    expected_arrival TEXT,
+    timestamp TEXT,
+    time_to_station INTEGER,
+    direction TEXT
+)
+""")
+
 line_ids = ["d7", "135", "277"]
 
 for line_id in line_ids:
-  with open(line_id + "_stop_points.txt", "r") as f:
+  with open("line_stops/" + line_id + ".json", "r") as f:
     data = json.load(f)
     for stop in data:
       cur.execute("INSERT INTO line_stops (line_id, stop_id) VALUES (?, ?)", (line_id, stop["naptanId"]))
+
+
+cur.execute("""
+  SELECT DISTINCT stop_id FROM line_stops
+""")
+rows = cur.fetchall()
+for row in rows:
+  stop_id = row[0]
+  with open("stops/" + stop_id + ".json", "r") as f:
+    data = json.load(f)
+    cur.execute("INSERT INTO stops (id, name) VALUES (?, ?)", (stop_id, data["commonName"]))
+
+
+
+cur.execute("""
+  SELECT id FROM lines
+""")
+
+rows = cur.fetchall()
+for row in rows:
+  print(row[0])
+'''
+    id INTEGER PRIMARY KEY,
+    trip_id INTEGER,
+    line_id TEXT,
+    vehicle_id TEXT,
+    stop_id TEXT,
+    expected_arrival TEXT,
+    timestamp TEXT,
+    time_to_station INTEGER,
+    direction TEXT
+'''
 
 
 conn.commit()

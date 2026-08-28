@@ -1,17 +1,29 @@
-Put on github with all json files intact
-  don't want to lose this info 
+Load in arrivals up to 40.json for all 3 lines for now
+  Will need to make a new table for this
 
-Get arrivals predictions (put into new directory /arrivals)
-  make subfolders for arrivals for each line (/d7, /135, /277)
-  store this information using timestamps
+  vechicles table?
 
-Write sql code (init_db.py) to store all data in sqlite database
-  read _all_ json files and fill in tables using subset of json data
+  prediction
+    id
+    trip_id
+    line_id
+    vehicle_id
+    stop_id
+    exepected_arrival
+    timestamp
+    time_to_station
+    direction
+    
   
 Make a basic ui using flask (locally) to track location of single buses/trips
   query database to track individual buses / trips
+  for a given bus on a given line, select all arrival stations sorted by time
 
 Use Leafletjs to make frontend map
+
+Use postgres instead of sqlite
+
+Deploy on digital ocean
 
 TfL also has streaming API (as opposed to polling one I'm using now)
   to get prediction events just as they are produced

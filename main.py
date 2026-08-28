@@ -50,10 +50,24 @@ def download_stops(lines):
           time.sleep(1.3)
           print(i)
           i += 1
-  
+
+def download_arrivals(lines, count):  
+  for i in range(count):
+    for line_id in lines:
+      url = "https://api.tfl.gov.uk/Line/" + line_id + "/Arrivals"
+      response = requests.get(url)
+      data = response.json()
+
+      with open("arrivals/" + line_id + "/" + str(i) + ".json", "w") as f:
+        json.dump(data, f)
+
+    print(i)
+    time.sleep(25)
+
 
 lines = ["d7", "135", "277"]
 #download_lines(lines)
 #download_line_stops(lines)
-download_stops(lines)
+#download_stops(lines)
+download_arrivals(lines, 128)
 
